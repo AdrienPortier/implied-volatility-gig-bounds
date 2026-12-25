@@ -1,0 +1,18 @@
+# LaTeX build outputs
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+# Compiled PDFs (rebuilt from the sources); the manuscript and figure PDFs stay tracked
+*.pdf
+!paper/implied-volatility-gig-bounds.pdf
+!paper/figures/*.pdf
+
+# Python
+__pycache__/
+*.pyc
