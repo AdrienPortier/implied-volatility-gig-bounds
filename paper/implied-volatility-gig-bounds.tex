@@ -82,7 +82,7 @@ d_{1,2}=\frac{\log(F/K)\pm\frac12\sigma^2T}{\sigma\sqrt T}.
 \end{equation}
 This formula determines $C$ when volatility $\sigma$ is known. In practice, $C$ is observed in the market along with $F$, $r$, $K$, and $T$, whereas $\sigma$ is not. The value of $\sigma>0$ that solves~\eqref{eq:bs-usual} is the \emph{implied volatility}. It is the standard convention for quoting and comparing option prices, and is routinely computed by numerical inversion. Equation~\eqref{eq:bs-usual} defines implied volatility for any arbitrage-free market price, whether or not the underlying asset actually follows the Black--Scholes model.
 
-Gerhold asked whether the Black--Scholes formula can be inverted in closed form, in the title of~\cite{Gerhold2013}, \emph{Can there be an explicit formula for implied volatility?}, and established a first negative result: as a function of the underlying price, strike, and option price, implied volatility is not $D$-finite. As he noted, non-$D$-finiteness does not exclude all explicit expressions. We prove that the answer is negative within a broad class of formulas that contains all standard special functions.
+Gerhold asked whether the Black--Scholes formula can be inverted in closed form, in the title of~\cite{Gerhold2013}, \emph{Can there be an explicit formula for implied volatility?}, and established a first negative result: as a function of the underlying price, strike, and option price, implied volatility is not $D$-finite. As he noted, non-$D$-finiteness does not exclude all explicit expressions. The companion preprint~\cite{Portier2026nonexistence} shows that the answer is negative within a broad class of formulas that contains all standard special functions.
 
 Three dimensionless combinations of the variables suffice:
 \begin{equation}\label{eq:variables}
@@ -218,7 +218,7 @@ Table~\ref{tab:results} summarizes our bounds and integral representations along
 \toprule
 Quantity & Integral representation & Bounds \\
 \midrule[\heavyrulewidth]
-Black--Scholes implied volatility $v(k,c)$ ($K\ne F$) & Unbounded contour (Schadner~\cite{Schadner2026b}); bounded circle for $\bar c=\frac12$ (Section~\ref{subsec:thm-exact}). & Fixed bounds (Tehranchi~\cite{Tehranchi2016}; Choi, Huh, and Su~\cite{ChoiHuhSu2024}); lower iterations (\cite{ChoiHuhSu2024}, Le~Floc'h~\cite{LeFloch2026}). Two-sided bounds from one evaluation, cubic convergence (Theorem~\ref{thm:iv-bounds}). \\
+Black--Scholes implied volatility $v(k,c)$ ($K\ne F$) & Unbounded contour (Schadner~\cite{Schadner2026b}); bounded circle for the prices~\eqref{eq:price-range} (Corollary~\ref{cor:orders}). & Fixed bounds (Tehranchi~\cite{Tehranchi2016}; Choi, Huh, and Su~\cite{ChoiHuhSu2024}); lower iterations (\cite{ChoiHuhSu2024}, Le~Floc'h~\cite{LeFloch2026}). Two-sided bounds from one evaluation, cubic convergence (Theorem~\ref{thm:iv-bounds}). \\
 \midrule
 Median $m$ of $\GIG(p,a,b)$ ($p\ne0$, $a>0$, $b>0$) & Unbounded contour (Schadner~\cite{Schadner2026b}); bounded circle (Theorem~\ref{thm:exact}). & $\psi(p-\frac13)<m<\psi(p)$ for $p>\frac13$; $\psi(p)<m<\psi(p+\frac13)$ for $p<-\frac13$; arbitrarily tight after $n$ steps (Theorem~\ref{thm:gig-bounds}). \\
 \addlinespace
@@ -296,7 +296,7 @@ $\psi(q)$ & $\frac1a\big(q+\sqrt{q^2+ab}\big)$; for example, $\psi(p-1)$ is the 
 \label{tab:notation}
 \end{table}
 
-\section{Bounds for the Implied Volatility: Proofs}\label{sec:ivproof}
+\section{Bounds for the implied volatility: proofs}\label{sec:ivproof}
 
 This section proves Theorem~\ref{thm:iv-bounds}. The argument is elementary, relying only on the put--call symmetry~\eqref{eq:parity} and two inequalities for the normal Mills ratio. Let $\phi=\Phi'$ denote the standard normal density, and let
 \[
@@ -417,9 +417,7 @@ For $G=\log(c_k/c)$, the left-hand side is $L(w)$ and $G''/G'=-m_1'/m_1$ (since 
 \]
 where the bracket equals $m_1'm_2'\,\Big(\!-\frac{c_k(w)}{m_1}+\frac{1-c_k(w)}{m_2}\Big)=m_1'm_2'\,\big(-\phi(a)+\phi(a)\big)=0$. The left-hand side is analytic on $\oointerval{0}{\infty}$ and vanishes to order at least $3$ at $w=v$, so its modulus is bounded by $A\,|w-v|^3$ on the compact interval $[w_0,U(w_0)]$ for a constant $A$ depending only on $k$ and $c$. Finally, projecting a point onto a closed interval containing $v$ cannot increase its distance to $v$. \qed
 
-\section{An Exact Formula with Integrals for the Median}\label{sec:exact}
-
-This section and the next turn to constructive representations and certified bounds for the median of the generalized inverse Gaussian distribution.
+\section{An exact integral formula for the median}\label{sec:exact}
 
 \subsection{The formula}\label{subsec:thm-exact}
 
@@ -463,7 +461,7 @@ Notice that the integrand contains the distribution function $F_X$, which is its
 Contour representations of the form~\eqref{eq:exact} trace back to Delves and Lyness~\cite{DelvesLyness1967} and Burniston and Siewert~\cite{BurnistonSiewert1973}; more recently, Ullisch~\cite{Ullisch2020} solved the geometric goat problem via an analogous quotient. The new element is an explicit circle that isolates the median for all values of the parameters. Via~\eqref{eq:schadner}, formula~\eqref{eq:exact-ig} also yields the implied volatility at relative price $\bar c=\frac12$ for every strike $K\ne F$, namely $v^2=4z$ with $u=\frac{|k|}2$.
 
 \begin{remark}\label{rem:circle-intuition}
-The representation~\eqref{eq:exact} rests on a residue variant of the argument principle (Appendix~\ref{app:cauchy}). Whenever an analytic function $H$ has a single simple zero $m$ inside a closed disk $\overline\Delta$ with boundary circle $\mathcal C$, the classical argument principle recovers $m$ as $\frac{1}{2\pi i}\oint_{\mathcal C} x\,\frac{H'(x)}{H(x)}\dd x$, which requires evaluating $H'$ along the contour. Instead, applying Cauchy's integral formula directly to $1/H(x)=\mathcal K(x)/(x-m)$ yields $\oint_{\mathcal C} (x/H(x))\dd x=2\pi i\,m/H'(m)$ and $\oint_{\mathcal C} (1/H(x))\dd x=2\pi i/H'(m)$; taking their ratio cancels the unknown slope $H'(m)=f(m)$ and evaluates only $F_X-\frac12$ on $\mathcal C$. Confining the integration to a bounded circle inside the right half-plane avoids the unbounded Bromwich-type contours of Schadner~\cite{Schadner2026b} (eliminating contour truncation) and ensures that the periodic integrand on $[0,\pi]$ is smooth and real-analytic, accounting for the geometric trapezoidal convergence seen in Section~\ref{sec:illus}.
+The representation~\eqref{eq:exact} rests on a residue variant of the argument principle (Appendix~\ref{app:cauchy}). Whenever an analytic function $H$ has a single simple zero $m$ inside a closed disk $\overline\Delta$ with boundary circle $\mathcal C$, the classical argument principle recovers $m$ as $\frac{1}{2\pi i}\oint_{\mathcal C} x\,\frac{H'(x)}{H(x)}\dd x$, which requires evaluating $H'$ along the contour. Instead, applying Cauchy's integral formula directly to $1/H(x)=\mathcal K(x)/(x-m)$ yields $\oint_{\mathcal C} (x/H(x))\dd x=2\pi i\,m/H'(m)$ and $\oint_{\mathcal C} (1/H(x))\dd x=2\pi i/H'(m)$; taking their ratio cancels the unknown slope $H'(m)=f(m)$ and evaluates only $F_X-\frac12$ on $\mathcal C$. Confining the integration to a bounded circle inside the right half-plane avoids the unbounded Bromwich-type contours of Schadner~\cite{Schadner2026b} (eliminating contour truncation) and ensures that the periodic integrand on $[0,\pi]$ is smooth and real-analytic, so the trapezoidal rule converges geometrically.
 \end{remark}
 
 The main analytical task in proving Theorem~\ref{thm:exact} is certifying that the disk bounded by $\mathcal C$ contains $m$ and no other zero of $F_X-\frac12$ uniformly in $(p,a,b)$. We establish this in two steps: enclosing $m$ between two explicit points (Section~\ref{subsec:loc}), and showing that $\operatorname{Re}f>0$ throughout the disk (Section~\ref{subsec:disc}).
@@ -543,7 +541,7 @@ For every $x\in\overline\Delta\setminus\{m\}$, the segment from $m$ to $x$ lies 
 \[
 \frac{H(x)}{x-m}=\int_0^1H'\big(m+s(x-m)\big)\dd s
 \]
-has positive real part. In particular, it is nonzero, and its reciprocal $\mathcal K(x)$ also has positive real part.
+has positive real part (for $x$ on the circle, the integral is a limit as the upper endpoint tends to $1$, and the real part of the integrand is positive on $[0,1[$). In particular, it is nonzero, and its reciprocal $\mathcal K(x)$ also has positive real part.
 \end{proof}
 
 By Lemma~\ref{lem:arg}, Lemma~\ref{lem:disc} applies to $H=F_X-\frac12$ on the disk $\Delta$ of Section~\ref{subsec:disc}, whose boundary is $\mathcal C$. (When $b=0$ and $p\le1$, $0\in\mathcal C$ and $H$ remains continuous at $0$.) Since $1/H(x)=\mathcal K(x)/(x-m)$, Cauchy's integral formula gives
@@ -566,7 +564,28 @@ The derivative $G_u'$ is the density of $Z$, given by~\eqref{eq:density} with $p
 \]
 Lemma~\ref{lem:disc} therefore applies to $G_u$ on $\Delta'$, and~\eqref{eq:exact-ig} follows exactly as~\eqref{eq:exact}.
 
-\section{Explicit Bounds for the Median}\label{sec:bounds}
+\subsection{Quantiles of other orders and implied volatility}\label{subsec:orders}
+
+The circles of Theorem~\ref{thm:exact} and of~\eqref{eq:exact-ig} do not depend on the level $\frac12$. The same formulas therefore give every quantile that lies inside them.
+
+\begin{corollary}\label{cor:orders}
+\begin{enumerate}
+\item[\textup{(i)}] Let $p>0$, $a>0$, $b\ge0$, and $F_X(\psi(p-1))<\alpha<F_X(\psi(p+\frac12))$. Then the quantile of order $\alpha$ of $\GIG(p,a,b)$ is given by~\eqref{eq:exact} with $F_X-\frac12$ replaced by $F_X-\alpha$ and with the same circle.
+\item[\textup{(ii)}] Let $K\ne F$, $u=\frac{|k|}2$, and
+\begin{equation}\label{eq:price-range}
+\tfrac12-e^{2u}\,\Phi(-2\sqrt u)<\bar c<\Phi\Big(\frac1{\sqrt{u+1}}\Big)-e^{2u}\,\Phi\Big(-\frac{2u+1}{\sqrt{u+1}}\Big).
+\end{equation}
+Then the total implied volatility is $v=2\sqrt z$, where $z$ is given by~\eqref{eq:exact-ig} with $G_u$ replaced by $G_u+\frac12-\bar c$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) The hypothesis states that the quantile $x_\alpha$ belongs to $\Delta$. The derivative of $F_X-\alpha$ is $f$, so Lemmas~\ref{lem:arg} and~\ref{lem:disc} apply to $H=F_X-\alpha$ with zero $x_\alpha$, and the proof of Theorem~\ref{thm:exact} is unchanged. (ii) By~\eqref{eq:schadner}, with $Z=u/Y$ and $Y\sim\IG(1,u)$, we have $\bar c=\PP(Z\le\frac{v^2}4)$. By~\eqref{eq:cdfZ}, the function $z\mapsto G_u(z)+\frac12$ is the distribution function of $Z$, and~\eqref{eq:price-range} states that $\frac{v^2}4$ lies in $\oointerval{u}{u+1}$. The bound on $|\arg G_u'|$ in $\Delta'$ and Lemma~\ref{lem:disc} give the formula.
+\end{proof}
+
+As $k\to0$, the interval~\eqref{eq:price-range} tends to $\oointerval{0}{\Phi(1)-\Phi(-1)}$, where $\Phi(1)-\Phi(-1)=0.682\dots$ As $|k|\to\infty$, both endpoints tend to $\frac12$.
+
+\section{Explicit bounds for the median}\label{sec:bounds}
 
 We now construct explicit two-sided bounds that enclose the median to arbitrary accuracy. Indexed by an integer $n\ge0$, the brackets shrink rapidly as $n$ grows at the cost of a small number of additional evaluations.
 
@@ -750,7 +769,7 @@ Hence $\psi(\frac16)<z_0^-<z_*<z_0^+<\psi(\frac12)$, so Lemma~\ref{lem:step} app
 \frac{z_n^+}{z_n^-}-1=\frac{\varepsilon_n+\tau_n}{1-\tau_n}<10^{-2\cdot3^n} . \qed
 \]
 
-\section{Illustrations}\label{sec:illus}
+\section{Comparison with earlier bounds}\label{sec:illus}
 
 The numerical values in this section were computed to high precision; they are not used in any proof. We define the \emph{gap} between a lower and an upper bound as their ratio minus $1$, reported in percent.
 
@@ -804,23 +823,16 @@ $3$ & \multicolumn{2}{l}{the first $33$ decimals are the same} & $3.5\cdot10^{-3
 \label{tab:steps}
 \end{table}
 
-\begin{figure}[!htb]
-\centering
-\includegraphics[width=.97\textwidth]{figures/fig_convergence.pdf}
-\caption{Gap between lower and upper bounds after $n$ steps, in percent (logarithmic scale). In both panels, solid blue curves show our bounds and orange horizontal lines show fixed bounds from the literature (independent of $n$). Left: Tehranchi~\cite{Tehranchi2016} (dotted) and Choi, Huh, and Su~\cite{ChoiHuhSu2024} (solid). Right: Lyon~\eqref{eq:lyon} (dotted) and the best combined fixed bounds from $p-\frac13$, \eqref{eq:gamma-upper}, and~\eqref{eq:lyon} (solid). Our iteration is initialized from two brackets: Chen--Rubin and the best fixed bounds. Dashed curves show bisection from the initial bracket using the same number of evaluations.}
-\label{fig:convergence}
-\end{figure}
-
 In all three examples of Table~\ref{tab:steps}, the number of exact digits roughly triples at each step. For the inverse Gaussian distribution, accuracy jumps from $2$ digits to $6$, $19$, and $60$. Here the guaranteed column holds uniformly over all $\mu,\lambda>0$; the largest gaps across all values of $\lambda/\mu$ are approximately $2.6\cdot10^{-3}$, $6.1\cdot10^{-7}$, $4.1\cdot10^{-20}$, and $1.3\cdot10^{-59}$ for $n=0,1,2,3$. These maxima are attained for $\lambda/\mu$ between $0.3$ and $0.5$, and the gap vanishes as $\lambda/\mu\to0$ or $\lambda/\mu\to\infty$ (Figure~\ref{fig:error}, right).
 
-Figure~\ref{fig:convergence} compares this convergence against existing fixed bounds. On the left, for the option of Table~\ref{tab:steps}, the gap is $133\,\%$ for Tehranchi and $3.5\,\%$ for Choi, Huh, and Su, whereas ours drops to $14\,\%$ after one evaluation and $0.0016\,\%$ after two. On the right, for the gamma distribution with $p=2$, the gap is $20\,\%$ for Chen--Rubin, $8.5\,\%$ for Lyon, and $1.5\,\%$ for the best combined fixed bounds (Lyon's lower bound and Berg--Pedersen's upper bound). Starting from the Chen--Rubin bracket, one step brings the gap to $0.05\,\%$. For $p>\frac13$, one may equally initialize from the best fixed bounds (which lie inside $[p-\frac13,p]$, where $F_X$ is concave), reducing the gap to $0.0017\,\%$ after one step and $6\cdot10^{-14}\,\%$ after two. By contrast, bisection with the same evaluation budget merely halves the interval at each step.
+The fixed bounds of the literature do not depend on $n$. For the option of Table~\ref{tab:steps}, the gap is $133\,\%$ for Tehranchi and $3.5\,\%$ for Choi, Huh, and Su, whereas ours drops to $14\,\%$ after one evaluation and $0.0016\,\%$ after two. For the gamma distribution with $p=2$, the gap is $20\,\%$ for Chen--Rubin, $8.5\,\%$ for Lyon, and $1.5\,\%$ for the best combined fixed bounds (Lyon's lower bound and Berg--Pedersen's upper bound). Starting from the Chen--Rubin bracket, one step brings the gap to $0.05\,\%$. For $p>\frac13$, one may equally initialize from the best fixed bounds (which lie inside $[p-\frac13,p]$, where $F_X$ is concave), reducing the gap to $0.0017\,\%$ after one step and $6\cdot10^{-14}\,\%$ after two.
 
 \subsection{The rational bounds for the inverse Gaussian distribution}
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=.97\textwidth]{figures/fig_rational.pdf}
-\caption{Relative errors of bounds for the median of $\IG(\mu,\lambda)$, in percent of the exact median (horizontal line $0$). Blue: Theorem~\ref{thm:ig-bounds} with $n=0$. Orange: the best bounds of Choi, Huh, and Su~\cite{ChoiHuhSu2024}. The two panels differ only in vertical scale.}
+\includegraphics[width=.66\textwidth]{figures/fig_rational.pdf}
+\caption{Modulus of the relative error of the bounds for the median of $\IG(\mu,\lambda)$, in percent of the exact median (logarithmic scale). Solid curves: upper bounds. Dashed curves: lower bounds. Blue, with circles: Theorem~\ref{thm:ig-bounds} with $n=0$. Orange, without markers: the best bounds of Choi, Huh, and Su~\cite{ChoiHuhSu2024}.}
 \label{fig:rational}
 \end{figure}
 
@@ -831,7 +843,7 @@ For $n=0$, Theorem~\ref{thm:ig-bounds} produces two rational functions bracketin
 Via~\eqref{eq:schadner}, existing implied-volatility bounds at relative price $\bar c=\frac12$ translate directly into bounds for this median, since $m=4\lambda/v^2$ at $k=2u$. Figure~\ref{fig:rational} compares the two sets of bounds.
 \begin{itemize}
 \item \emph{Error magnitude.} Our upper bound never overshoots by more than $0.21\,\%$, and our lower bound never undershoots by more than $0.10\,\%$. For Choi, Huh, and Su, errors reach $1.7\,\%$ on both sides near $\lambda/\mu=0.3$. The gap between our two rational bounds is at most $0.264\,\%$ (the analytic proof gives $0.28\,\%$; see~\eqref{eq:ratio}), whereas replacing $\rho_-$ and $\rho_+$ by the constants $\kappa$ and $\frac12$ allows the gap to reach $9.9\,\%$.
-\item \emph{Extreme regimes.} As $\lambda/\mu\to0$ or $\lambda/\mu\to\infty$, all relative errors vanish. In the tails (roughly $\lambda/\mu<0.02$ and $\lambda/\mu>1.2$), the bounds of Choi, Huh, and Su are tighter, but they involve $\Phi$ and $\Phi^{-1}$ whereas ours are purely rational.
+\item \emph{Extreme regimes.} As $\lambda/\mu\to0$ or $\lambda/\mu\to\infty$, all relative errors vanish. The upper bound of Choi, Huh, and Su is tighter than ours for $\lambda/\mu<0.030$ and for $\lambda/\mu>1.03$, and their lower bound for $\lambda/\mu>1.44$. Their bounds involve $\Phi$ and $\Phi^{-1}$ whereas ours are purely rational.
 \item \emph{Sharpness of the constants.} For small $\lambda/\mu$ our lower bound tracks the median tightly, and for large $\lambda/\mu$ our upper bound does so; any tightening of $\beta_+$ or $\beta_-$ causes the corresponding bound to cross the median in its asymptotic regime.
 \end{itemize}
 
@@ -850,25 +862,14 @@ Because we are not aware of competing explicit bounds for the general $\GIG$ fam
 
 For the gamma distribution (right panel), the starting Chen--Rubin gap is $20\,\%$ at $p=2$ and $7.1\,\%$ at $p=5$. The fixed bounds~\eqref{eq:gamma-upper} and~\eqref{eq:lyon} are tighter, giving a combined gap of $1.5\,\%$ at $p=2$ and $0.23\,\%$ at $p=5$, with Berg--Pedersen's upper bound sharpest for large $p$. After one step of Theorem~\ref{thm:gig-bounds}, the gap drops to $0.05\,\%$ at $p=2$ and $0.0025\,\%$ at $p=5$, at the cost of evaluating the incomplete gamma function, which the fixed bounds avoid.
 
-\subsection{The integral formula}
-
-Formulas~\eqref{eq:exact} and~\eqref{eq:exact-ig} are exact, and their integrals are straightforward to evaluate numerically. Because each integrand is a smooth $2\pi$-periodic function of the angle, the trapezoidal rule on $N$ equally spaced nodes converges geometrically (Figure~\ref{fig:integral}). With $N=16$ nodes, the relative error is below $10^{-7}\,\%$ in every case shown except $\lambda/\mu=0.1$, where it is $0.01\,\%$; convergence slows for small $\lambda/\mu$ because the circle then passes close to the singularity of $G_u$ at $z=0$.
-
-\begin{figure}[!htb]
-\centering
-\includegraphics[width=.8\textwidth]{figures/fig_integral.pdf}
-\caption{Relative error of the circular integral formulas when approximated by the trapezoidal rule with $N$ equally spaced nodes. Blue: formula~\eqref{eq:exact-ig} for the inverse Gaussian distribution. Orange: formula~\eqref{eq:exact} for the gamma distribution with shape $p$.}
-\label{fig:integral}
-\end{figure}
-
 
 \appendix
 
-\section{Some Notions of Complex Analysis}\label{app:complex}
+\section{Complex analysis}\label{app:complex}
 
 \subsection{Analytic functions, zeros and poles}\label{app:analytic}
 
-A function of a complex variable is \emph{analytic} in a domain if near each point $x_0$ it equals a convergent power series $\sum_{n\ge0}a_n(x-x_0)^n$. Polynomials, $\exp$, $\sin$, and $\Phi$ are analytic on $\mathbb C$, while $\frac1x$ and $\log x$ are analytic near every $x_0\ne0$. A nonzero analytic function has \emph{isolated} zeros: if $a_\nu$ is the first nonzero coefficient at $x_0$, then the function behaves like $a_\nu(x-x_0)^\nu$ and cannot vanish for $x\ne x_0$ sufficiently close to $x_0$. Consequently, two analytic functions that agree on any nondegenerate interval coincide throughout their common connected domain, which is why our theorems rule out explicitness on \emph{any} interval.
+A function of a complex variable is \emph{analytic} in a domain if near each point $x_0$ it equals a convergent power series $\sum_{n\ge0}a_n(x-x_0)^n$. Polynomials, $\exp$, $\sin$, and $\Phi$ are analytic on $\mathbb C$, while $\frac1x$ and $\log x$ are analytic near every $x_0\ne0$. A nonzero analytic function has \emph{isolated} zeros: if $a_\nu$ is the first nonzero coefficient at $x_0$, then the function behaves like $a_\nu(x-x_0)^\nu$ and cannot vanish for $x\ne x_0$ sufficiently close to $x_0$. Consequently, two analytic functions that agree on any nondegenerate interval coincide throughout their common connected domain.
 
 If finitely many negative powers of $x-x_0$ appear in the Laurent series, $x_0$ is a \emph{pole}. A function analytic except for isolated poles is \emph{meromorphic}; in particular, the quotient of two analytic functions is meromorphic.
 
@@ -896,7 +897,7 @@ No data were used. The manuscript source and the program \texttt{make\_figures.p
 This work received no external funding.
 
 \paragraph{Use of AI tools.}
-Claude Opus~5.5 (Anthropic) assisted in the preparation of this work, including the proofs, the programs and the text. The author assumes responsibility for all content.
+Claude Opus~5.6 (Anthropic) assisted in the preparation of this work, including the proofs, the programs and the text. The author assumes responsibility for all content.
 
 \begin{thebibliography}{99}
 

@@ -67,7 +67,7 @@ def Phi_inv_log(L):
 Phi_inv = lambda p: Phi_inv_log(mp.log(p))
 
 
-# ---------- implied volatility: bounds of Theorem 1.3 ----------
+# ---------- implied volatility: bounds of Theorem 1.1 ----------
 def prix(k, v):
     return norm.cdf(-k / v + v / 2) - np.exp(k) * norm.cdf(-k / v - v / 2)
 
@@ -280,34 +280,17 @@ def figure_rationnelles():
     for nom, col in (("haut", 0), ("bas", 1), ("Choi haut", 2), ("Choi bas", 3)):
         i = np.abs(E[:, col]).argmax()
         print(nom, "erreur max %.4f %% en u = %.3g" % (E[i, col], u[i]))
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.1, 3.0), layout="constrained")
-    for ax, lim, pas_ in ((a, 3.2, 1), (b, .32, .1)):
-        ax.fill_between(u, E[:, 3], E[:, 2], color=ORANGE, alpha=.16, lw=0)
-        ax.plot(u, E[:, 2], color=ORANGE, lw=1.6)
-        ax.plot(u, E[:, 3], color=ORANGE, lw=1.6)
-        ax.fill_between(u, E[:, 1], E[:, 0], color=BLEUS[1], alpha=.55, lw=0)
-        ax.plot(u, E[:, 0], color=BLEUS[3], lw=1.6)
-        ax.plot(u, E[:, 1], color=BLEUS[3], lw=1.6)
-        ax.axhline(0, color=ENCRE, lw=1)
-        t = np.arange(-3, 4) * pas_
-        ax.set_yticks(t, ["$0$" if abs(x) < 1e-9 else r"$%+.*f\,\%%$" % (0 if pas_ == 1 else 1, x) for x in t])
-        ax.set(xscale="log", ylim=(-lim, lim), xlabel=r"$\lambda/\mu$")
-        ax.set_xticks([.01, .1, 1, 10, 100], ["0.01", "0.1", "1", "10", "100"])
-        ax.minorticks_off()
-    a.set_title("Error of the bounds of the median")
-    b.set_title("The same, enlarged ten times")
-    return fig, a, b
-
-
-def figure_rationnelles_fin():
-    fig, a, b = figure_rationnelles()
-    t = dict(fontsize=8.5, color=ENCRE)
-    a.text(.9, 1.7, "Choi, Huh, Su", ha="left", va="bottom", **t)
-    a.annotate("our bounds, $n=0$", (.25, .1), (.011, 1.0), ha="left", va="bottom", fontsize=8.5, color=ENCRE,
-               arrowprops=dict(arrowstyle="-", color=GRIS, lw=.6))
-    b.text(6, .2, "Choi, Huh, Su", ha="left", va="bottom", **t)
-    b.text(.23, .03, "our bounds,\n$n=0$", ha="center", va="bottom", **t)
+    fig, ax = plt.subplots(figsize=(4.9, 3.1), layout="constrained")
+    for col, couleur, style, marque in ((2, ORANGE, "-", None), (3, ORANGE, "--", None), (0, BLEUS[3], "-", "o"), (1, BLEUS[3], "--", "o")):
+        ax.plot(u, np.abs(E[:, col]), style, color=couleur, lw=1.6, marker=marque, ms=3.5, markevery=16)
+    ax.set(xscale="log", yscale="log", xlim=(1e-2, 1e2), ylim=(1e-5, 10), xlabel=r"$\lambda/\mu$", ylabel="relative error")
+    ax.set_xticks([.01, .1, 1, 10, 100], ["0.01", "0.1", "1", "10", "100"])
+    ax.set_yticks([1e-5, 1e-4, 1e-3, 1e-2, .1, 1, 10], [r"$10^{%d}\,\%%$" % e for e in range(-5, -1)] + [r"$0.1\,\%$", r"$1\,\%$", r"$10\,\%$"])
+    ax.minorticks_off()
+    ax.grid(axis="y", color=TRAIT, lw=.5)
+    ax.set_axisbelow(True)
     enregistrer(fig, "fig_rational")
+
 
 
 def lyon(p):
@@ -610,7 +593,7 @@ def figure_integrale():
 
 
 FIGURES = dict(volatility=figure_volatilite, chi2=figure_chi2, newton=figure_newton, circle=figure_cercle, bounds=figure_bornes,
-               iv=figure_iv, rational=figure_rationnelles_fin, convergence=figure_convergence, family=figure_famille,
+               iv=figure_iv, rational=figure_rationnelles, convergence=figure_convergence, family=figure_famille,
                integral=figure_integrale)
 
 if __name__ == "__main__":

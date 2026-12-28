@@ -5,7 +5,7 @@
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/implied-volatility-gig-bounds.pdf)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
-Away from the money, the Black–Scholes implied volatility has no explicit closed-form formula, and the same holds for the median of the generalized inverse Gaussian distribution with index $p \neq 0$ (proved in the companion repository [`implied-volatility-gig-nonexistence`](https://github.com/AdrienPortier/implied-volatility-gig-nonexistence)). This [manuscript](paper/implied-volatility-gig-bounds.pdf) develops the constructive side: certified two-sided bounds with cubic convergence for both quantities, together with an exact contour integral formula on an explicit bounded circle for the median. This repository contains the [LaTeX source](paper/implied-volatility-gig-bounds.tex) and the figures with the program that draws them.
+Away from the money, the Black–Scholes implied volatility has no explicit closed-form formula, and the same holds for the median of the generalized inverse Gaussian distribution with index $p \neq 0$ (proved in the companion repository [`implied-volatility-gig-nonexistence`](https://github.com/AdrienPortier/implied-volatility-gig-nonexistence)). This [manuscript](paper/implied-volatility-gig-bounds.pdf) develops the constructive side: certified two-sided bounds with cubic convergence for both quantities, together with an exact contour integral formula on an explicit bounded circle for the median, for the other quantiles inside this circle, and for the implied volatility on an interval of prices. This repository contains the [LaTeX source](paper/implied-volatility-gig-bounds.tex) and the figures with the program that draws them.
 
 ## Main results
 
@@ -31,9 +31,9 @@ For every admissible strike and price, a single evaluation of the Black–Schole
 
 > Figure 5 of the manuscript. Gap between the lower and the upper bound after $n$ evaluations of the price, on a logarithmic scale. Left: strike $K/F=1.2$, compared with the fixed bounds of Tehranchi and of Choi, Huh, and Su. Right: largest gap over all prices, as a function of the strike (numerical illustration).
 
-### Median of the generalized inverse Gaussian distribution (Theorems 3.1, 4.1, and 4.2)
+### Median of the generalized inverse Gaussian distribution (Theorems 3.1, 4.1, and 4.2, Corollary 3.5)
 
-For the median $m$ of $\mathrm{GIG}(p,a,b)$ (including the inverse Gaussian and gamma distributions), Theorem 3.1 gives an exact contour integral representation on an explicit bounded circle in the right half-plane, and Theorems 4.1 and 4.2 construct iterative chord-and-tangent two-sided bounds with cubic convergence. For the inverse Gaussian distribution $\mathrm{IG}(\mu,\lambda)$, the initial ($n=0$) bounds are optimal rational functions of the parameters with ratio less than $1.003$, and after $n$ steps the relative gap is below $10^{-2\cdot 3^n}$.
+For the median $m$ of $\mathrm{GIG}(p,a,b)$ (including the inverse Gaussian and gamma distributions), Theorem 3.1 gives an exact contour integral representation on an explicit bounded circle in the right half-plane. Corollary 3.5 shows that the same circle gives every quantile that it encloses, and hence an integral formula for the implied volatility on an explicit interval of prices. Theorems 4.1 and 4.2 construct iterative chord-and-tangent two-sided bounds with cubic convergence. For the inverse Gaussian distribution $\mathrm{IG}(\mu,\lambda)$, the initial ($n=0$) bounds are optimal rational functions of the parameters with ratio less than $1.003$, and after $n$ steps the relative gap is below $10^{-2\cdot 3^n}$.
 
 ![The circle of the integral formula](assets/fig_circle.png)
 
@@ -41,15 +41,15 @@ For the median $m$ of $\mathrm{GIG}(p,a,b)$ (including the inverse Gaussian and 
 
 ![The median in the whole family and the gap between its bounds](assets/fig_family.png)
 
-> Figure 8 of the manuscript. Left: the median of $\mathrm{GIG}(p,\omega,\omega)$; in orange, the only case which has an explicit formula. Center: gap between the bounds of the manuscript for this distribution, for $n=0$ (dashed) and $n=1$ (solid). Right: gap for the gamma distribution, compared with the bounds of Chen and Rubin, those of Lyon (dotted), and the best of the known bounds (Chen and Rubin, Berg and Pedersen, Gaunt and Merkle, Lyon).
+> Figure 7 of the manuscript. Left: the median of $\mathrm{GIG}(p,\omega,\omega)$; in orange, the only case which has an explicit formula. Center: gap between the bounds of the manuscript for this distribution, for $n=0$ (dashed) and $n=1$ (solid). Right: gap for the gamma distribution, compared with the bounds of Chen and Rubin, those of Lyon (dotted), and the best of the known bounds (Chen and Rubin, Berg and Pedersen, Gaunt and Merkle, Lyon).
 
 ![Simple bounds of the median of the inverse Gaussian distribution](assets/fig_rational.png)
 
-> Figure 7 of the manuscript. Inverse Gaussian distribution: errors of the simplest bounds ($n=0$, rational functions of the parameters), in percent of the exact median, and of the best bounds of Choi, Huh, and Su. The two panels differ only by the vertical scale.
+> Figure 6 of the manuscript. Inverse Gaussian distribution: relative errors of the bounds of the median, in percent of the exact median, on a logarithmic scale. Solid: upper bounds. Dashed: lower bounds. Blue, with circles: the simplest bounds of the manuscript ($n=0$, rational functions of the parameters). Orange, without markers: the best bounds of Choi, Huh, and Su.
 
 ![Convergence of the bounds](assets/fig_convergence.png)
 
-> Figure 6 of the manuscript. Gap after $n$ steps. Left: implied volatility. Right: median of the gamma distribution, starting from the interval of Chen and Rubin and from the best of the known bounds. Dashed: bisection.
+> Additional illustration, not in the manuscript. Gap after $n$ steps. Left: implied volatility. Right: median of the gamma distribution, starting from the interval of Chen and Rubin and from the best of the known bounds. Dashed: bisection.
 
 ![Structure of the proofs (Figure 2 of the manuscript)](assets/proof_structure.png)
 
