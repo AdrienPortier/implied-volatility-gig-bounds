@@ -21,7 +21,7 @@ With the log-strike $`k=\log(K/F)`$, the normalized price $`c=e^{rT}C/F`$, and $
   </picture>
 </p>
 
-For every admissible strike and price, a single evaluation of the Black–Scholes price at any trial volatility $`w > 0`$ yields both a lower bound $`L(w)`$ and an upper bound $`U(w)`$ of $`v`$, with exact bracket width given by a Kullback–Leibler divergence scaled by the reciprocal vega. Iterating this enclosure with an explicit weighting roughly triples the number of exact digits at each step.
+For every admissible strike and price, a single evaluation of the Black–Scholes price at any trial volatility $`w \gt 0`$ yields both a lower bound $`L(w)`$ and an upper bound $`U(w)`$ of $`v`$, with exact bracket width given by a Kullback–Leibler divergence scaled by the reciprocal vega. Iterating this enclosure with an explicit weighting roughly triples the number of exact digits at each step.
 
 ![One evaluation of the price gives a lower and an upper bound](assets/fig_newton.png)
 
