@@ -55,7 +55,7 @@ For the median $`m`$ of $`\mathrm{GIG}(p,a,b)`$ (including the inverse Gaussian 
 
 ## Companion paper
 
-The nonexistence of explicit formulas for the Black–Scholes implied volatility, for the median of the generalized inverse Gaussian distribution ($`p \neq 0`$), and for the quantiles of the gamma and $`\chi^2`$ distributions is proved in *No Explicit Formula for Black–Scholes Implied Volatility or Generalized Inverse Gaussian Quantiles* ([GitHub](https://github.com/AdrienPortier/implied-volatility-gig-nonexistence), [alphaXiv](https://www.alphaxiv.org/abs/2612.implied-volatility-generalized-inverse-gaussian-quantiles), DOI [10.83249/1pzr-hz37](https://doi.org/10.83249/1pzr-hz37)).
+The nonexistence of explicit formulas for the Black–Scholes implied volatility, for the median of the generalized inverse Gaussian distribution ($`p \neq 0`$), and for the quantiles of the gamma and $`\chi^2`$ distributions is proved in *No Explicit Formula for Black–Scholes Implied Volatility or Generalized Inverse Gaussian Quantiles* ([GitHub](https://github.com/AdrienPortier/implied-volatility-gig-nonexistence), [alphaXiv](https://www.alphaxiv.org/abs/2612.implied-volatility-generalized-inverse-gaussian-quantiles), [Hexagon](https://hexagonmath.org/2612.08905v1), DOI [10.83249/1pzr-hz37](https://doi.org/10.83249/1pzr-hz37)).
 
 ## Reproduce the figures
 
