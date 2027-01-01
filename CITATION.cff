@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the preprint below."
+title: "Explicit Two-Sided Bounds and an Integral Formula for the Black–Scholes Implied Volatility and the Generalized Inverse Gaussian Median"
+type: software
+authors:
+  - family-names: Portier
+    given-names: Adrien
+    affiliation: "UCLouvain, Belgium"
+    orcid: "https://orcid.org/0009-0008-5975-0419"
+date-released: "2026-12-28"
+license: Apache-2.0
+repository-code: "https://github.com/AdrienPortier/implied-volatility-gig-bounds"
+url: "https://hexagonmath.org/2612.09819v1"
+identifiers:
+  - type: url
+    value: "https://hexagonmath.org/2612.09819v1"
+    description: "Hexagon preprint 2612.09819v1"
+keywords:
+  - implied volatility
+  - black scholes
+  - option pricing
+  - numerical methods
+  - quantitative finance
+preferred-citation:
+  type: generic
+  title: "Explicit Two-Sided Bounds and an Integral Formula for the Black–Scholes Implied Volatility and the Generalized Inverse Gaussian Median"
+  authors:
+    - family-names: Portier
+      given-names: Adrien
+      affiliation: "UCLouvain, Belgium"
+      orcid: "https://orcid.org/0009-0008-5975-0419"
+  year: 2026
+  month: 12
+  url: "https://hexagonmath.org/2612.09819v1"
+  notes: "Preprint, Hexagon 2612.09819v1"

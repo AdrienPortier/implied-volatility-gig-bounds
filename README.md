@@ -1,14 +1,16 @@
 # Explicit Two-Sided Bounds and an Integral Formula for the Black–Scholes Implied Volatility and the Generalized Inverse Gaussian Median
 
-**Adrien Portier**
+**Adrien Portier** · Master's student in Actuarial Science, UCLouvain, Belgium
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/implied-volatility-gig-bounds.pdf)
-[![Hexagon](https://img.shields.io/badge/Hexagon-2612.09819-4b2e83.svg)](https://hexagonmath.org/2612.09819v1)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Hexagon](https://img.shields.io/badge/Hexagon-2612.09819v1-0d7a72.svg)](https://hexagonmath.org/2612.09819v1)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0008--5975--0419-A6CE39.svg)](https://orcid.org/0009-0008-5975-0419)
+[![Code license: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-blue.svg)](LICENSE)
+[![Paper license: CC BY 4.0](https://img.shields.io/badge/Paper_license-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 Away from the money, the Black–Scholes implied volatility has no explicit closed-form formula, and the same holds for the median of the generalized inverse Gaussian distribution with index $`p \neq 0`$ (proved in the companion repository [`implied-volatility-gig-nonexistence`](https://github.com/AdrienPortier/implied-volatility-gig-nonexistence)). This [manuscript](paper/implied-volatility-gig-bounds.pdf) develops the constructive side: certified two-sided bounds with cubic convergence for both quantities, together with an exact contour integral formula on an explicit bounded circle for the median, for the other quantiles inside this circle, and for the implied volatility on an interval of prices. This repository contains the [LaTeX source](paper/implied-volatility-gig-bounds.tex) and the figures with the program that draws them.
 
-## Main results
+## Results
 
 ### Implied volatility (Theorem 1.1)
 
@@ -54,11 +56,11 @@ For the median $`m`$ of $`\mathrm{GIG}(p,a,b)`$ (including the inverse Gaussian 
 
 ![Structure of the proofs (Figure 2 of the manuscript)](assets/proof_structure.png)
 
-## Companion paper
+## Related papers
 
 The nonexistence of explicit formulas for the Black–Scholes implied volatility, for the median of the generalized inverse Gaussian distribution ($`p \neq 0`$), and for the quantiles of the gamma and $`\chi^2`$ distributions is proved in *No Explicit Formula for Black–Scholes Implied Volatility or Generalized Inverse Gaussian Quantiles* ([GitHub](https://github.com/AdrienPortier/implied-volatility-gig-nonexistence), [Hexagon](https://hexagonmath.org/2612.08905v1)).
 
-## Reproduce the figures
+## Reproduce the results
 
 ```sh
 cd paper/figures
@@ -68,12 +70,16 @@ python make_figures.py
 
 The proofs do not depend on any numerical computation.
 
-## Build the manuscript
+## Build the paper
 
 ```sh
 cd paper
 latexmk -pdf implied-volatility-gig-bounds.tex
 ```
+
+## Use of AI
+
+This paper was written with extensive help from Claude Opus (Anthropic), an AI tool. It assisted with the proofs, the programs and the text. The author directed the work and is responsible for its content. The author has checked and understood all parts of the paper. The paper has not been peer reviewed, and corrections are welcome as issues in this repository.
 
 ## Citation
 
@@ -82,7 +88,11 @@ latexmk -pdf implied-volatility-gig-bounds.tex
   title  = {Explicit Two-Sided Bounds and an Integral Formula for the {B}lack--{S}choles Implied Volatility and the Generalized Inverse {G}aussian Median},
   author = {Portier, Adrien},
   year   = {2026},
-  note   = {Preprint, Hexagon 2612.09819},
+  note   = {Preprint, Hexagon 2612.09819v1},
   url    = {https://hexagonmath.org/2612.09819v1}
 }
 ```
+
+## License
+
+The paper is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the code under the [Apache License 2.0](LICENSE).
